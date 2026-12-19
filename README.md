@@ -14,5 +14,5 @@ Open [index.html](index.html) locally to preview the site. All paths are relativ
 - Replace Karishma-Subedi-CV.pdf with a public copy. Export its pages to page1.png and page2.png for the inline previews. Update cv.html if the page count changes.
 - Check the contact email in both HTML files and the PDF before publishing.
 - The portrait uses portrait.jpg, a copy without the original photo metadata.
-- The faint price trend in index.html is decorative and uses no real market data. Its animation in style.css respects reduced-motion preferences. The site uses local files and system fonts, with no external scripts.
+- The connected points in background.js are decorative. The animation respects reduced-motion preferences and remembers the pause setting across both pages. The site uses local files and system fonts, with no third-party scripts.
 

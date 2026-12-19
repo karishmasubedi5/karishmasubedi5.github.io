@@ -4,21 +4,21 @@
   --text: #435453;
   --green: #126452;
   --line: #dfe7e4;
-  --tint: #f5f9f8;
+  --tint: rgb(18 100 82 / 3.5%);
 }
-body { margin: 0; color: var(--text); background: white; font: 16px/1.65 system-ui, sans-serif }
+body { margin: 0; isolation: isolate; color: var(--text); background: white; font: 16px/1.65 system-ui, sans-serif; overflow-wrap: anywhere }
 .wrap { width: min(1040px, 86%); margin-inline: auto }
 a { color: var(--green); text-decoration: none; text-underline-offset: .22em }
 a:hover { text-decoration: underline; text-decoration-thickness: 1px }
-:focus-visible, .motion:focus-within { outline: 2px solid var(--green); outline-offset: 4px }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px }
 header { border-bottom: 1px solid var(--line) }
 .bar, nav, .actions, .toolbar, footer div { display: flex; align-items: center }
 .bar, .toolbar, footer div { justify-content: space-between }
-.bar { min-height: 74px; gap: 20px }
+.bar { min-height: 74px; gap: 12px }
 .brand { font-size: 25px; letter-spacing: -.06em; font-weight: 700 }
 .brand:hover { text-decoration: none }
-nav { gap: clamp(18px, 2.7vw, 40px); font-size: 15px; font-weight: 500 }
-nav a { color: var(--text); padding-block: 6px }
+nav { margin-inline: auto; gap: clamp(18px, 2.7vw, 40px); font-size: 15px; font-weight: 500 }
+nav a { display: flex; align-items: center; justify-content: center; color: var(--text); min-height: 44px; min-width: 32px }
 nav a:hover, nav a[aria-current] { text-decoration: underline; color: var(--green); text-underline-offset: 8px }
 .contact, .button, .scholar, .doi, .advisor a {
   display: inline-flex;
@@ -26,7 +26,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; color: var(--gree
   gap: 8px;
   font-weight: 600;
 }
-.contact, .button, .scholar { font-size: 15px; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--green) }
+.contact, .button, .scholar { font-size: 15px; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--green); min-height: 44px; box-sizing: border-box }
 .contact { padding: 7px 16px }
 .button { background: var(--green); color: white }
 .secondary, .scholar, .contact { background: white; border-color: #adbfba; color: var(--green) }
@@ -34,13 +34,13 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; color: var(--gree
 .actions { flex-wrap: wrap; gap: 12px }
 
 /* Profile */
-#about { position: relative; isolation: isolate; overflow: hidden; background: var(--tint); border-bottom: 1px solid var(--line) }
+#about { background: var(--tint); border-bottom: 1px solid var(--line) }
 .hero {
   display: grid;
   grid-template-columns: 26% 1fr;
   gap: 7%;
   align-items: center;
-  padding: clamp(48px,5vw,76px) 0 clamp(84px,7vw,110px);
+  padding-block: clamp(48px,5vw,76px);
 }
 .portrait { display: block; width: 100%; height: auto; border-radius: 9px }
 h1,h2,h3 { color: var(--ink); line-height: 1.22; margin: 0; font-weight: 600; letter-spacing: -.025em }
@@ -52,17 +52,14 @@ strong { font-weight: 650; color: var(--ink) }
 .advisor a { font-weight: inherit; gap: 3px; margin-left: 2px; text-decoration: underline; text-decoration-color: #99b7ae }
 .advisor a:hover { text-decoration-color: currentColor }
 
-/* A short highlight travels along the line at the foot of the profile. */
-.trend { position: absolute; z-index: -1; bottom: 0; width: 100%; height: clamp(75px,7vw,108px); color: var(--green); pointer-events: none }
-.trace { stroke-dasharray: 7 103; animation: trace 21s linear infinite }
-@keyframes trace { from { stroke-dashoffset: 7 } to { stroke-dashoffset: -103 } }
-.motion { position: absolute; right: 1.5%; bottom: 9px; display: grid; place-items: center; width: 34px; height: 34px; color: #49675d; border-radius: 50% }
-.motion input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
+/* The fixed layer stays behind the document, including the CV page. */
+#background { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none }
+.motion { display: grid; place-items: center; flex: 0 0 44px; height: 44px; padding: 0; background: transparent; border: 0; color: var(--green); border-radius: 50%; cursor: pointer }
 .motion:hover { background: #e5efec }
-.motion input:checked + svg path:first-child, .motion input:not(:checked) + svg path:last-child { display: none }
-#about:has(input:checked) .trace { animation-play-state: paused }
+.motion::after { content: ''; width: 4px; height: 13px; border-inline: 3px solid }
+.motion.paused::after { width: 0; height: 0; border: 7px solid transparent; border-right: 0; border-left: 11px solid currentColor }
 @media (prefers-reduced-motion: reduce) {
-  .motion, .trace { display: none; animation: none }
+  .motion, #background { display: none }
 }
 
 /* Academic work */
@@ -86,7 +83,8 @@ footer { background: var(--tint); border-top: 1px solid var(--line); padding: 26
 .cv { padding-block: 44px }
 .cv h1 { font-size: clamp(32px,3vw,42px) }
 .toolbar { flex-wrap: wrap; gap: 22px; margin-bottom: 36px }
-.cv img { width: min(100%,900px); display: block; margin: 26px auto; border: 1px solid var(--line) }
+.preview { display: block; width: min(100%,900px); margin: 26px auto; cursor: zoom-in }
+.preview img { display: block; width: 100%; border: 1px solid var(--line) }
 
 @media (max-width: 900px) {
   .wrap { width: 90% }
@@ -95,25 +93,27 @@ footer { background: var(--tint); border-top: 1px solid var(--line); padding: 26
   .grid article, #education article { grid-template-columns: 20% 1fr }
 }
 @media (max-width: 720px) {
-  .bar { flex-wrap: wrap; padding: 12px 0 8px; gap: 8px }
-  nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; font-size: clamp(12px,3.5vw,15px) }
+  .bar { flex-wrap: wrap; padding: 10px 0 4px; gap: 4px 8px }
+  .brand { margin-right: auto }
+  nav { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-size: clamp(12px,3.5vw,15px) }
   .contact { padding: 5px 12px }
-  .hero { grid-template-columns: 1fr; gap: 21px; text-align: center; padding: 30px 0 70px }
+  .hero { grid-template-columns: 1fr; gap: 21px; text-align: center; padding: 30px 0 38px }
   .portrait { width: clamp(140px,37vw,178px); justify-self: center }
   h1 { font-size: clamp(32px,9vw,42px) }
   .field { margin-top: 4px }
   .intro { font-size: 16px; margin: 14px auto; max-width: 490px; text-wrap: balance }
   .advisor { margin-bottom: 21px }
   .bio .actions { justify-content: center }
-  .trend { width: 170%; left: -45%; height: 68px }
-  .motion { bottom: 3px; right: 4px }
+  .cv { padding-block: 26px }
+  .toolbar { gap: 16px; margin-bottom: 22px }
+  .preview { margin-block: 16px }
   section + section { padding: 30px 0 10px }
   h2 { padding-bottom: 14px }
   h3 { font-size: 18px }
   article { padding-block: 20px }
   .paper { grid-template-columns: 1fr auto; row-gap: 9px }
   .paper div { grid-column: 1/-1 }
-  .doi { grid-column: 2; grid-row: 1 }
+  .doi { grid-column: 2; grid-row: 1; min-height: 44px }
   .grid article, #education article { display: block }
   #education span, .grid .label { display: block; margin-bottom: 6px }
   footer div { flex-direction: column; gap: 5px }

@@ -7,8 +7,10 @@
   <meta name="description" content="Karishma Subedi studies consumer behaviour using stated preference methods. Explore her research and publications on agribusiness in Nepal.">
   <link rel="icon" href="sprig.svg">
   <link rel="stylesheet" href="style.css">
+  <script defer src="background.js"></script>
 </head>
 <body>
+<canvas id="background" aria-hidden="true"></canvas>
 <header>
   <div class="wrap bar">
     <a class="brand" href="./" aria-label="Karishma Subedi home">KS</a>
@@ -37,21 +39,6 @@
     </div>
   </div>
   </div>
-  <!-- Illustrative price trend, not measured data. -->
-  <svg class="trend" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" fill="none">
-    <defs>
-      <marker id="point" markerWidth="8" markerHeight="8" refX="4" refY="4" markerUnits="userSpaceOnUse">
-        <circle cx="4" cy="4" r="3.5" fill="currentColor"/>
-      </marker>
-      <path id="prices" pathLength="100" d="M-10 40 85 64 145 51 271 95 390 75 482 85 563 65 656 88 739 76 807 83 918 55 1018 73 1143 45 1214 58 1301 25 1360 34 1450 8"/>
-    </defs>
-    <use href="#prices" stroke="currentColor" marker-mid="url(#point)" opacity=".15"/>
-    <use class="trace" href="#prices" stroke="currentColor" stroke-width="1.6" opacity=".23"/>
-  </svg>
-  <label class="motion">
-    <input type="checkbox" aria-label="Pause background animation">
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zm5 0h3v10H9z"/><path d="M4 2l10 6-10 6z"/></svg>
-  </label>
 </section>
 <section id="publications" class="wrap">
   <h2>Publications</h2>

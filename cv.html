@@ -7,8 +7,10 @@
   <meta name="description" content="Karishma Subedi’s curriculum vitae." >
   <link rel="icon" href="sprig.svg">
   <link rel="stylesheet" href="style.css">
+  <script defer src="background.js"></script>
 </head>
 <body>
+<canvas id="background" aria-hidden="true"></canvas>
 <header>
   <div class="wrap bar">
     <a class="brand" href="./" aria-label="Karishma Subedi home">KS</a>
@@ -31,8 +33,12 @@
       <a class="button" href="Karishma-Subedi-CV.pdf" download><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg> Download CV</a>
     </div>
   </div>
-  <img src="page1.png" alt="Karishma Subedi’s CV, page 1. Education, research experience and internship. Use Open PDF for selectable text.">
-  <img src="page2.png" alt="CV, page 2. Publications, conferences, training, technical skills, teaching and volunteering.">
+  <a class="preview" href="Karishma-Subedi-CV.pdf#page=1" aria-label="Open CV page 1 in the PDF viewer">
+    <img src="page1.png" alt="Education, research experience and internship.">
+  </a>
+  <a class="preview" href="Karishma-Subedi-CV.pdf#page=2" aria-label="Open CV page 2 in the PDF viewer">
+    <img src="page2.png" alt="Publications, conferences, training, technical skills, teaching and volunteering.">
+  </a>
 </section>
 </main>
 <footer><div class="wrap"><span>© Karishma Subedi</span><a href="mailto:karishmasubedi5@gmail.com">karishmasubedi5@gmail.com</a></div></footer>
