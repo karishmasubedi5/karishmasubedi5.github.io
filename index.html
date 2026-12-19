@@ -11,7 +11,7 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="./" aria-label="Karishma Subedi home"><img src="sprig.svg" width="32" height="38" alt="">KS</a>
+    <a class="brand" href="./" aria-label="Karishma Subedi home">KS</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
@@ -25,23 +25,29 @@
 <main>
 <section id="about">
   <div class="wrap hero">
+  <img class="portrait" src="portrait.jpg" width="413" height="531" alt="Karishma Subedi" fetchpriority="high">
   <div class="bio">
-    <p class="label">Incoming MS student · Agricultural Economics</p>
-    <h1>Karishma <em>Subedi</em></h1>
+    <h1>Karishma Subedi</h1>
+    <p class="field">Agricultural Economics</p>
     <p class="intro">I study consumer behaviour using stated preference methods. My research explores how people weigh their options and what shapes their choices.</p>
     <p class="advisor"><strong>Advised by: <a href="https://scholar.google.com/citations?user=PcE1X4EAAAAJ&amp;hl=en">Jerrod Penn <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></strong></p>
     <div class="actions">
-      <a class="button" href="#publications">View publications <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-      <a class="button secondary" href="cv.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg> View CV</a>
+      <a class="button" href="cv.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg> View CV</a>
       <a class="scholar" href="https://scholar.google.com/citations?user=-b6vvcoAAAAJ&amp;hl=en">Google Scholar <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </div>
-  <div class="portrait">
-    <div class="frame"><img src="portrait.jpg" width="413" height="531" alt="Karishma Subedi" fetchpriority="high"></div>
-    <img class="branch" src="branch.svg" alt="">
-    <img class="wheat" src="wheat.svg" alt="">
   </div>
-  </div>
+  <!-- Illustrative price trend, not measured data. -->
+  <svg class="trend" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <defs>
+      <marker id="point" markerWidth="8" markerHeight="8" refX="4" refY="4" markerUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r="3.5" fill="currentColor"/>
+      </marker>
+      <path id="prices" pathLength="100" d="M-10 40 85 64 145 51 271 95 390 75 482 85 563 65 656 88 739 76 807 83 918 55 1018 73 1143 45 1214 58 1301 25 1360 34 1450 8"/>
+    </defs>
+    <use href="#prices" stroke="currentColor" marker-mid="url(#point)" opacity=".15"/>
+    <use class="trace" href="#prices" stroke="currentColor" stroke-width="1.6" opacity=".23"/>
+  </svg>
   <label class="motion">
     <input type="checkbox" aria-label="Pause background animation">
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zm5 0h3v10H9z"/><path d="M4 2l10 6-10 6z"/></svg>
@@ -79,8 +85,6 @@
 </section>
 <section id="research" class="wrap">
   <h2>Research &amp; presentations</h2>
-  <div class="research-layout">
-  <img class="landscape" src="terraces.png" width="1536" height="1024" loading="lazy" alt="Illustration of terraced rice fields below the Himalayas in Nepal">
   <div class="grid">
     <article>
       <p class="label">Master’s thesis</p>
@@ -97,7 +101,6 @@
       <h3>Transforming waste into value</h3>
       <p>In February 2025, I presented on the economic and environmental benefits of using black soldier flies in poultry feed in Nepal at the International Conference on Agriculture Transformation for Sustainable Food Systems.</p>
     </article>
-  </div>
   </div>
 </section>
 <section id="education" class="wrap">
