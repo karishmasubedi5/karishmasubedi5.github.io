@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 350" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#d9dfca"/><stop offset="1" stop-color="#f9f8ef"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2=".85" y2=".25">
+      <stop stop-color="#ced8bc"/><stop offset="1" stop-color="#e5e5c9"/>
+    </linearGradient>
+    <path id="row" d="M-10 231C248 240 339 364 673 329S1098 248 1287 264S1518 328 1610 306"/>
+    <path id="ridge" d="M730 360C895 295 1070 327 1280 248S1489 181 1610 163"/>
+    <path id="tree" d="M0 2Q-11 -12 -2 -54Q0 -65 2 -52Q11 -6 0 2"/>
+    <g id="grove">
+      <use href="#tree"/><use href="#tree" transform="translate(12 1) scale(.8)"/><use href="#tree" transform="translate(25 2) scale(.65)"/>
+      <path d="M-20 5Q-13 -12 -6 -5Q8 -14 19 -6Q31 -9 41 7Z"/>
+    </g>
+  </defs>
+  <path fill="#e9ebde" d="M0 181Q131 186 247 257T734 287Q829 225 904 211L989 174L1041 165L1148 111L1172 114L1211 96L1260 117L1290 111L1330 124L1440 66L1484 57L1517 36L1600 9V350H0Z"/>
+  <path fill="url(#mist)" d="M0 206Q97 202 205 237T556 305Q740 283 912 215T1202 188Q1390 199 1600 57V350H0Z"/>
+  <g fill="#b9c6ad">
+    <use href="#grove" transform="translate(1430 159) scale(.68)"/>
+    <use href="#grove" transform="translate(1482 150) scale(-.47 .47)"/>
+    <use href="#grove" transform="translate(905 232) scale(.63)"/>
+    <use href="#grove" transform="translate(95 242) scale(-.57 .57)"/>
+  </g>
+  <path fill="#e9e7cb" d="M0 222Q125 222 322 301T810 255Q923 203 1132 189Q1360 181 1600 110V350H0Z"/>
+  <path fill="url(#meadow)" d="M0 231C248 240 339 364 673 329S1098 248 1287 264S1518 328 1610 306V360H0Z"/>
+  <g fill="none" stroke="#faf8e9" stroke-width="1.8">
+    <use href="#row" y="6"/><use href="#row" y="15"/><use href="#row" y="26"/><use href="#row" y="40"/><use href="#row" y="58"/><use href="#row" y="80"/><use href="#row" y="108"/>
+  </g>
+  <path fill="#c8d2b7" d="M730 360C895 295 1070 327 1280 248S1489 181 1610 163V360Z"/>
+  <g fill="none" stroke="#f5f2df" stroke-width="2">
+    <use href="#ridge" y="7"/><use href="#ridge" y="16"/><use href="#ridge" y="28"/><use href="#ridge" y="43"/><use href="#ridge" y="62"/><use href="#ridge" y="86"/><use href="#ridge" y="115"/>
+  </g>
+  <path fill="#aabb9b" d="M1190 354Q1358 338 1600 245V350Z"/>
+  <path fill="none" stroke="#dee4cd" stroke-width="2" d="M1270 354Q1403 337 1600 261M1366 354Q1487 326 1600 283M1460 354L1600 310M1550 354L1600 338"/>
+</svg>

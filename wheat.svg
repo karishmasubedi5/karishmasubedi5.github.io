@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 340">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#977439"/><stop offset=".48" stop-color="#d9ae5b"/><stop offset="1" stop-color="#f7dc92"/>
+    </linearGradient>
+    <g id="kernel">
+      <path d="M0 0Q-9 -2 -11 -22Q1 -14 0 0Z" fill="url(#gold)" stroke="#b48d46" stroke-width=".6"/>
+      <path d="M0 0Q-8 -13 -18 -43" fill="none" stroke="#b48d46" stroke-width=".85"/>
+    </g>
+    <g id="pair">
+      <use href="#kernel"/>
+      <use href="#kernel" transform="translate(1 -6) scale(-1 1)"/>
+    </g>
+    <g id="ear">
+      <path d="M0 3V-115" fill="none" stroke="#ab8648" stroke-width="2"/>
+      <use href="#pair" transform="translate(0 -56) scale(.74)"/>
+      <use href="#pair" transform="translate(0 -46) scale(.88)"/>
+      <use href="#pair" transform="translate(0 -35)"/>
+      <use href="#pair" transform="translate(0 -23)"/>
+      <use href="#pair" transform="translate(0 -11)"/>
+      <use href="#pair" transform="scale(.88)"/>
+      <use href="#kernel" transform="translate(0 -67) rotate(26) scale(.76)"/>
+    </g>
+    <linearGradient id="blade" x2=".9" y2=".3">
+      <stop stop-color="#556942"/><stop offset="1" stop-color="#b4b775"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#af8b48" stroke-width="2.1" stroke-linecap="round">
+    <path d="M13 319Q108 262 128 117"/>
+    <path d="M4 313Q85 256 77 147"/>
+    <path d="M21 323Q104 273 147 218"/>
+  </g>
+  <use href="#ear" transform="translate(128 118) rotate(9)"/>
+  <use href="#ear" transform="translate(77 148) rotate(-6) scale(.85)"/>
+  <use href="#ear" transform="translate(146 219) rotate(36) scale(.84)"/>
+  <g fill="url(#blade)">
+    <path d="M93 234Q117 147 182 106Q129 158 93 234"/>
+    <path d="M75 268Q97 221 94 147Q103 226 75 268"/>
+    <path d="M58 289Q46 259 55 186Q60 260 58 289"/>
+    <path d="M33 314Q131 252 204 247Q169 238 122 259Q78 277 33 314"/>
+    <path d="M20 321Q86 279 167 286Q89 299 20 321"/>
+    <path d="M6 324Q78 300 134 329Q93 318 6 324"/>
+  </g>
+  <path d="M6 325Q85 289 167 286M64 292Q164 237 204 247M99 218Q127 151 182 106" fill="none" stroke="#f6edc5" stroke-width="1.1"/>
+</svg>
